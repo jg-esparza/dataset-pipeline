@@ -1,0 +1,15 @@
+# Dataset name
+name: BUSI
+# Compressed file with format
+compressed_file: Dataset_BUSI.zip
+# Folder inside zip
+directory: Dataset_BUSI_with_GT
+# Official name
+full_name: Breast Ultrasound Images Dataset (Dataset BUSI)
+# Download link
+download_link: https://scholar.cu.edu.eg/Dataset_BUSI.zip
+# Task
+task: segmentation
+# Classes
+# available_classes: [benign, malignant, normal]
+include_classes: [benign, malignant]

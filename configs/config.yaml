@@ -1,0 +1,49 @@
+defaults:
+  - dataset: kvasir-seg # busi, kvasir-seg
+  - _self_
+
+remove_raw: True
+
+preprocessing:
+  target_size: [256, 256]
+  keep_aspect_ratio: true
+  padding_mode: "constant" # alternative: reflect
+
+  normalization:
+    method: "zscore"     # options: minmax, zscore, none
+
+  masks:
+    binary: true
+    threshold: 0.5       # for converting float masks to binary
+    remap_classes: {}    # e.g., {"255": 1}
+
+  dataset_standardization:
+    force_rgb: true
+    convert_grayscale_to_rgb: true
+
+  seed: 42
+
+# Paths group
+paths:
+  # Hydra runs/output directory
+  runs: ./runs
+
+  # Datasets directory
+  datasets: ./datasets
+  # Raw data
+  datasets_raw: ${paths.datasets}/raw
+  # Processed data
+  datasets_processed: ${paths.datasets}/processed
+
+hydra:
+  run:
+    # Single-run outputs (already in your config)
+    dir: ${paths.runs}/hydraruns/${now:%Y-%m-%d}
+  sweep:
+    # Parent directory for a multirun (one folder per sweep)
+    dir: ${paths.runs}/hydrasweeps/${now:%Y-%m-%d}
+    # Subdirectory template for each job in the sweep
+    # Include dataset and a unique counter to avoid collisions
+    subdir: ${hydra.job.num}_${dataset.name}
+  job:
+    chdir: false

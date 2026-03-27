@@ -1,0 +1,14 @@
+# Dataset name
+name: Kvasir_SEG
+# Compressed file with format
+compressed_file: kvasir-seg.zip
+# Folder inside zip
+directory: Kvasir-SEG
+# Official name
+full_name: Segmented Polyp Dataset for Computer Aided Gastrointestinal Disease Detection
+# Download link
+download_link: https://datasets.simula.no/downloads/kvasir-seg.zip
+# Task
+task: segmentation
+# Classes
+include_classes: null
