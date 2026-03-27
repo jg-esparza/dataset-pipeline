@@ -73,8 +73,6 @@ class Ingestor:
 
         self.input_dir.rename(self.target_dir)
 
-        # dataset_target = self.datasets_root / self.dataset_name
-        # rename_directory(self.input_dir, dataset_target)
         self.write_ingestion_log(summary)
 
     def write_ingestion_log(self, summary: Dict[str, List[str] | int | List[Any]]) -> None:
