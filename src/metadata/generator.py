@@ -136,7 +136,7 @@ class MetadataGenerator:
     # ---------------------------------------------------------------------
     def _build_metadata(
         self,
-        ing_log: Dict[str, Any] | None,
+        setup_log: Dict[str, Any] | None,
         pre_log: Dict[str, Any] | None,
         split_log: Dict[str, Any] | None,
         train_norm_stats: Dict[str, Any],
@@ -144,7 +144,7 @@ class MetadataGenerator:
         """
         Builds the final dataset metadata dictionary.
 
-        :param ing_log: Ingestion metadata (logs/ingestion_log.json)
+        :param setup_log: Ingestion metadata (logs/ingestion_log.json)
         :param pre_log: Preprocessing metadata (logs/preprocessing_log.json)
         :param split_log: Split metadata (logs/split_log.json)
         :param train_norm_stats: Pixel normalization stats for train split.
@@ -163,7 +163,7 @@ class MetadataGenerator:
             "description": f"Processed dataset for {self.cfg.dataset.name}",
 
             # Logs for tracing the pipeline
-            "ingestion": ing_log or {},
+            "dataset_setupt": setup_log or {},
             "preprocessing": preprocessing_summary,
             "splits": split_summary,
 
@@ -211,7 +211,7 @@ class MetadataGenerator:
         print("\n=== Generating dataset metadata ===")
 
         # Load logs
-        ing_log = self._load_log("ingestion_log.json")
+        setup_log = self._load_log("dataset_setup_log.json")
         pre_log = self._load_log("preprocessing_log.json")
         split_log = self._load_log("split_log.json")
 
@@ -221,7 +221,7 @@ class MetadataGenerator:
 
         # Build aggregated metadata
         metadata = self._build_metadata(
-            ing_log=ing_log,
+            setup_log=setup_log,
             pre_log=pre_log,
             split_log=split_log,
             train_norm_stats=train_norm_stats,

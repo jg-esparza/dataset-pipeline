@@ -1,0 +1,10 @@
+services:
+  pipeline:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: data-pipeline
+    volumes:
+      - ..:/app
+    working_dir: /app
+    tty: true

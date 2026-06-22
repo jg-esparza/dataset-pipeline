@@ -1,6 +1,13 @@
 defaults:
-  - dataset: busi # busi, kvasir-seg
+  - dataset: kvasir-seg # busi, kvasir-seg
   - _self_
+
+
+pipeline:
+  dataset_setup: True
+  preprocess: True
+  split: True
+  metadata: True
 
 remove_raw_data: True
 

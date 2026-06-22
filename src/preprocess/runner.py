@@ -90,12 +90,12 @@ class Preprocessing:
 
     def _move_log_files(self) -> None:
         """
-        Move ingestion log file to processed folder.
+        Move dataset setup log file to processed folder.
 
         :return: None.
         """
         print(f"\n=== Moving log files to {self.log_dir} ===")
-        move_file(self.raw_root / "ingestion_log.json", self.log_dir / "ingestion_log.json")
+        move_file(self.raw_root / "dataset_setup_log.json", self.log_dir / "ingestion_log.json")
 
     # -------------------------------------------------------------------------
     # MAIN LOGIC

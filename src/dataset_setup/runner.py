@@ -9,7 +9,7 @@ from utils.json_handler import write_json
 from .folder_structure import structure_folder
 from utils.io import directory_exists, decompress
 
-class Ingestion:
+class DatasetSetUp:
     """ Ingestion runner.
 
     This class coordinates dataset ingestion, including:
@@ -75,22 +75,22 @@ class Ingestion:
     # -------------------------------------------------------------------------
     def write_ingestion_log(self, summary: Dict[str, List[str] | int | List[Any]]) -> None:
         """
-        Writes ingestion log into a json file.
+        Writes dataset setup log into a json file.
 
         :param summary: Dictionary of ingestion log information.
         :return: None.
         """
-        log_path = self.target_dir / "ingestion_log.json"
-        summary["ingestion_time"] = datetime.now().isoformat()  # noqa
+        log_path = self.target_dir / "dataset_setup_log.json"
+        summary["setup_time"] = datetime.now().isoformat()  # noqa
         write_json(log_path, summary)
-        print(f"=== Ingestion log saved in {log_path}")
+        print(f"=== Dataset setup log saved in {log_path}")
 
     # -------------------------------------------------------------------------
     # MAIN LOGIC
     # -------------------------------------------------------------------------
     def run(self):
         """
-        Run Ingestion process.
+        Run Dataset Setup process.
 
         :return: None.
         """

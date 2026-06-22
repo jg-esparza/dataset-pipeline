@@ -2,7 +2,7 @@
 import hydra
 from omegaconf import DictConfig
 
-from dataset_setup.runner import Ingestion
+from dataset_setup.runner import DatasetSetUp
 from preprocess.runner import Preprocessing
 from split.runner import Split
 from metadata.generator import MetadataGenerator
@@ -11,22 +11,22 @@ from metadata.generator import MetadataGenerator
 def main(cfg: DictConfig) -> None:
     print("=== Config (resolved) ===")
     print(f"=== Working on {cfg.dataset.name} Dataset ===")
-
-    print("\n=== Data Ingestion ===")
-    ing = Ingestion(cfg)
-    ing.run()
-
-    print("\n=== Data Processing === ")
-    processing = Preprocessing(cfg)
-    processing.run()
-
-    print("\n=== Data Splitting ===")
-    split_runner = Split(cfg)
-    split_runner.run()
-
-    print("\n=== Generating metadata ===")
-    metadata = MetadataGenerator(cfg)
-    metadata.run()
+    if bool(cfg.pipeline.dataset_setup):
+        print("\n=== Data Dataset SetUp ===")
+        setup = DatasetSetUp(cfg)
+        setup.run()
+    if bool(cfg.pipeline.preprocess):
+        print("\n=== Data Processing === ")
+        processing = Preprocessing(cfg)
+        processing.run()
+    if bool(cfg.pipeline.split):
+        print("\n=== Data Splitting ===")
+        split_runner = Split(cfg)
+        split_runner.run()
+    if bool(cfg.pipeline.metadata):
+        print("\n=== Generating metadata ===")
+        metadata = MetadataGenerator(cfg)
+        metadata.run()
 
 
 if __name__ == "__main__":
