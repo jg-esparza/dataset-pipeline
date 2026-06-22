@@ -1,27 +1,27 @@
 defaults:
-  - dataset: kvasir-seg # busi, kvasir-seg
+  - dataset: busi # busi, kvasir-seg
   - _self_
 
-remove_raw: True
+remove_raw_data: True
 
 preprocessing:
-  target_size: [256, 256]
-  keep_aspect_ratio: true
-  padding_mode: "constant" # alternative: reflect
-
-  normalization:
-    method: "zscore"     # options: minmax, zscore, none
+  resize:
+    enabled: True
+    target_size: [256, 256]
+    keep_aspect_ratio: True
 
   masks:
-    binary: true
+    create_if_missing: True
+    merge_strategy: sum   # options: first, sum
     threshold: 0.5       # for converting float masks to binary
-    remap_classes: {}    # e.g., {"255": 1}
 
-  dataset_standardization:
-    force_rgb: true
-    convert_grayscale_to_rgb: true
-
+split:  # 0 - 1
+  stratified: True
   seed: 42
+  # Ratio
+  train_ratio: 0.70
+  val_ratio: 0.15
+  test_ratio: 0.15 # train_ratio - val_ratio
 
 # Paths group
 paths:
