@@ -228,7 +228,7 @@ class MetadataGenerator:
         )
 
         # 4. Write output
-        out_file = self.dataset_root / "dataset_metadata.json"
+        out_file = self.dataset_root / "metadata.json"
         print(f"=== Writing metadata to {out_file} ===")
         write_json(out_file, metadata)
 

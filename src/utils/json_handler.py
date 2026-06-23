@@ -5,7 +5,7 @@ from typing import Dict, Any
 
 def write_json(json_file_path: Path, json_data: Dict[str, Any], indent:int = 4):
     """
-    Write json file
+    Write JSON file
 
     :param json_file_path: File path
     :param json_data: Data to write
@@ -17,10 +17,10 @@ def write_json(json_file_path: Path, json_data: Dict[str, Any], indent:int = 4):
 
 def read_json(json_file_path: Path) -> Dict[str, Any]:
     """
-    Read json file
+    Read JSON file
 
     :param json_file_path: File path
-    :return: Dictionary of data from json file
+    :return: Dictionary of data from JSON file
     """
     with open(json_file_path) as f:
         meta = json.load(f)

@@ -30,6 +30,7 @@ class DatasetSetUp:
         self.datasets_root = Path(cfg.paths.datasets_raw)
         # Dataset
         self.dataset_name = str(cfg.dataset.name)
+        self.web_link = str(cfg.dataset.web_link)
         self.download_link = str(cfg.dataset.download_link)
         # Folder inside compressed file
         self.input_dir = self.datasets_root / cfg.dataset.directory
@@ -51,8 +52,9 @@ class DatasetSetUp:
             decompress(compressed_file_directory, self.datasets_root)
         else:
             raise NotADirectoryError(f"Dataset directory {self.input_dir} does not exist\n"
-                                     f"Please download the dataset manually from {self.download_link}\n"
-                                     f"Store it in: {self.datasets_root}")
+                                     f"Please download the dataset manually from {self.web_link}\n"
+                                     f"Or click here to start the automatic download {self.download_link}\n"
+                                     f"Store the dataset into: {self.datasets_root}")
 
     def structure_dataset(self) -> None:
         """
@@ -75,7 +77,7 @@ class DatasetSetUp:
     # -------------------------------------------------------------------------
     def write_ingestion_log(self, summary: Dict[str, List[str] | int | List[Any]]) -> None:
         """
-        Writes dataset setup log into a json file.
+        Writes dataset setup log into a JSON file.
 
         :param summary: Dictionary of ingestion log information.
         :return: None.

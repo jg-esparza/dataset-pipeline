@@ -6,6 +6,8 @@ compressed_file: Dataset_BUSI.zip
 directory: Dataset_BUSI_with_GT
 # Official name
 full_name: Breast Ultrasound Images Dataset (Dataset BUSI)
+# Webpage link
+web_link: https://scholar.cu.edu.eg/?q=afahmy/pages/dataset
 # Download link
 download_link: https://scholar.cu.edu.eg/Dataset_BUSI.zip
 # Task

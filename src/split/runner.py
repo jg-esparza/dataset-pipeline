@@ -145,7 +145,7 @@ class Split:
         :returns: None.
         """
         meta = self._build_split_metadata(split_map, test)
-        out_file = self.logs_dir / "split_info.json"
+        out_file = self.logs_dir / "split_log.json"
         write_json(out_file, meta)
         print(f"=== Split log saved to {out_file} ===")
 

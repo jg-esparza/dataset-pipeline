@@ -6,6 +6,8 @@ compressed_file: kvasir-seg.zip
 directory: Kvasir-SEG
 # Official name
 full_name: Segmented Polyp Dataset for Computer Aided Gastrointestinal Disease Detection
+# Webpage link
+web_link: https://datasets.simula.no/kvasir/
 # Download link
 download_link: https://datasets.simula.no/downloads/kvasir-seg.zip
 # Task
