@@ -9,7 +9,7 @@ from typing import List, Dict, Any
 
 import warnings
 
-from utils.io import directory_exists, ensure_class_directories, file_is_mask, copy_file
+from src.utils.io import directory_exists, ensure_class_directories, file_is_mask, copy_file
 
 VALID_IMAGE_SUFFIXES = {".png", ".jpg", ".jpeg", ".tif", ".bmp"}
 

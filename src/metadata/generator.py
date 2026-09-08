@@ -19,7 +19,7 @@ from PIL import Image
 
 from omegaconf import DictConfig
 
-from utils.json_handler import write_json, read_json
+from src.utils.json_handler import write_json, read_json
 
 
 class MetadataGenerator:

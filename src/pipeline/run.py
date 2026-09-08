@@ -2,10 +2,10 @@
 import hydra
 from omegaconf import DictConfig
 
-from dataset_setup.runner import DatasetSetUp
-from preprocess.runner import Preprocessing
-from split.runner import Split
-from metadata.generator import MetadataGenerator
+from src.dataset_setup.runner import DatasetSetUp
+from src.preprocess.runner import Preprocessing
+from src.split.runner import Split
+from src.metadata.generator import MetadataGenerator
 
 @hydra.main(version_base="1.3", config_path="../../configs", config_name="config")
 def main(cfg: DictConfig) -> None:

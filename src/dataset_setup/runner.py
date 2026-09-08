@@ -5,9 +5,9 @@ from datetime import datetime
 
 from omegaconf import DictConfig
 
-from utils.json_handler import write_json
 from .folder_structure import structure_folder
-from utils.io import directory_exists, decompress
+from src.utils.json_handler import write_json
+from src.utils.io import directory_exists, decompress
 
 class DatasetSetUp:
     """ Ingestion runner.

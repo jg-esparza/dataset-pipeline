@@ -6,9 +6,9 @@ import cv2
 from omegaconf import DictConfig
 from tqdm import tqdm
 
-from utils.io import is_file, move_file, remove_directory
-from utils.json_handler import write_json
 from .pipeline import preprocess_sample
+from src.utils.io import is_file, move_file, remove_directory
+from src.utils.json_handler import write_json
 
 
 class Preprocessing:

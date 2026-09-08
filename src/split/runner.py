@@ -14,9 +14,9 @@ from typing import List, Dict, Any
 from omegaconf import DictConfig
 from tqdm import tqdm
 
-from utils.io import remove_directory
-from utils.json_handler import write_json, read_json
 from .split_utils import split_dataset, validate_split_ratios
+from src.utils.io import remove_directory
+from src.utils.json_handler import write_json, read_json
 
 
 class Split:
