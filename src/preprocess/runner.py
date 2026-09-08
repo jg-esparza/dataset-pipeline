@@ -10,6 +10,9 @@ from .pipeline import preprocess_sample
 from src.utils.io import is_file, move_file, remove_directory
 from src.utils.json_handler import write_json
 
+import logging
+
+logger = logging.getLogger(__name__)
 
 class Preprocessing:
     """
@@ -49,7 +52,7 @@ class Preprocessing:
 
         :return: Dictionary with images and their corresponding masks.
         """
-        print("=== Collecting image mask pairs ===")
+        logger.debug("Collecting image mask pairs")
         mapping = {}
 
         for img_path in self.images_raw.iterdir():
@@ -74,7 +77,7 @@ class Preprocessing:
 
         :return: None.
         """
-        print("=== Creating directories to store preprocessed files ===")
+        logger.debug("Creating directories to store preprocessed files")
         self.processed_images.mkdir(parents=True, exist_ok=True)
         self.processed_masks.mkdir(parents=True, exist_ok=True)
         self.log_dir.mkdir(parents=True, exist_ok=True)
@@ -85,7 +88,7 @@ class Preprocessing:
 
         :return: None.
         """
-        print(f"\n=== Removing raw dataset from {self.raw_root} ===")
+        logger.info(f"Removing raw dataset from {self.raw_root}")
         remove_directory(self.raw_root)
 
     def _move_log_files(self) -> None:
@@ -94,7 +97,7 @@ class Preprocessing:
 
         :return: None.
         """
-        print(f"\n=== Moving log files to {self.log_dir} ===")
+        logger.info(f"Moving log files to {self.log_dir}")
         move_file(self.raw_root / "dataset_setup_log.json", self.log_dir / "dataset_setup_log.json")
 
     # -------------------------------------------------------------------------
@@ -110,7 +113,7 @@ class Preprocessing:
         self._create_target_directories()
         mapping = self._collect_image_mask_pairs()
         per_sample_metadata = []
-        print(f"=== Preprocessing for all samples {len(mapping.items())} ===")
+        logger.info(f"Preprocessing for all samples {len(mapping.items())}")
         for idx, (base, record) in tqdm(enumerate(mapping.items())):
             img_path = record["image_path"]
             mask_paths = record["mask_paths"]
@@ -151,7 +154,7 @@ class Preprocessing:
         if self.cfg.remove_raw_data:
             self._cleanup_raw_directory()
 
-        print("=== Preprocessing completed ===")
+        logger.info("Preprocessing completed")
 
     # -------------------------------------------------------------------------
     # METADATA HELPERS
@@ -192,5 +195,4 @@ class Preprocessing:
         """
         out_path = self.log_dir / "preprocessing_log.json"
         write_json(out_path, metadata)
-        print(f"=== Preprocessing log saved in {out_path} ===")
-
+        logger.info(f"Preprocessing log saved in {out_path}")

@@ -9,6 +9,10 @@ from .folder_structure import structure_folder
 from src.utils.json_handler import write_json
 from src.utils.io import directory_exists, decompress
 
+import logging
+
+logger = logging.getLogger(__name__)
+
 class DatasetSetUp:
     """ Ingestion runner.
 
@@ -48,8 +52,9 @@ class DatasetSetUp:
         """
         compressed_file_directory = self.datasets_root / self.cfg.dataset.compressed_file
         if directory_exists(compressed_file_directory):
-            print(f"=== Decompressing {compressed_file_directory} ===")
+            logger.debug(f"Decompressing {compressed_file_directory}")
             decompress(compressed_file_directory, self.datasets_root)
+            logger.info(f"Extracted to {self.datasets_root}")
         else:
             raise NotADirectoryError(f"Dataset directory {self.input_dir} does not exist\n"
                                      f"Please download the dataset manually from {self.web_link}\n"
@@ -67,7 +72,7 @@ class DatasetSetUp:
 
         summary = structure_folder(self.input_dir, self.cfg.dataset.include_classes)
 
-        print(f"\n=== Rename dataset directory to {self.target_dir} ===")
+        logger.debug(f"Rename dataset directory to {self.target_dir}")
         self.input_dir.rename(self.target_dir)
 
         self.write_ingestion_log(summary)
@@ -85,7 +90,7 @@ class DatasetSetUp:
         log_path = self.target_dir / "dataset_setup_log.json"
         summary["setup_time"] = datetime.now().isoformat()  # noqa
         write_json(log_path, summary)
-        print(f"=== Dataset setup log saved in {log_path}")
+        logger.info(f"Dataset setup log saved in {log_path}")
 
     # -------------------------------------------------------------------------
     # MAIN LOGIC

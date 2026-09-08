@@ -18,6 +18,9 @@ from .split_utils import split_dataset, validate_split_ratios
 from src.utils.io import remove_directory
 from src.utils.json_handler import write_json, read_json
 
+import logging
+
+logger = logging.getLogger(__name__)
 
 class Split:
     """
@@ -58,7 +61,7 @@ class Split:
 
         :return: None.
         """
-        print("=== Creating train/ val/ test subfolders ===")
+        logger.info("Creating train/ val/ test subfolders")
         for split in self.split_dirs.values():
             (split / "images").mkdir(parents=True, exist_ok=True)
             (split / "masks").mkdir(parents=True, exist_ok=True)
@@ -72,7 +75,7 @@ class Split:
         """
 
         meta_file = self.logs_dir / "preprocessing_log.json"
-        print(f"\n=== Loading stratification labels from {meta_file} ===")
+        logger.debug(f"Loading stratification labels from {meta_file}")
         if not meta_file.exists():
             raise FileNotFoundError("preprocessing_log.json is required for stratification.")
 
@@ -94,7 +97,7 @@ class Split:
         """
 
         for split, ids in split_map.items():
-            print(f"\n=== Moving processed images and masks into {split} subfolder ===")
+            logger.info(f"Moving processed images and masks into {split} subfolder")
             for sid in tqdm(ids):
                 src_img = self.images_dir / f"{sid}.png"
                 src_mask = self.masks_dir / f"{sid}.png"
@@ -111,7 +114,7 @@ class Split:
 
         :return: None.
         """
-        print(f"\n=== Cleaning processed dataset directory ===")
+        logger.info(f"Cleaning processed dataset directory")
         remove_directory(self.images_dir)
         remove_directory(self.masks_dir)
 
@@ -147,7 +150,7 @@ class Split:
         meta = self._build_split_metadata(split_map, test)
         out_file = self.logs_dir / "split_log.json"
         write_json(out_file, meta)
-        print(f"=== Split log saved to {out_file} ===")
+        logger.info(f"Split log saved to {out_file}")
 
     # -------------------------------------------------------------------------
     # MAIN LOGIC
@@ -185,4 +188,4 @@ class Split:
         self._move_files(split_map)
         self._write_split_info_file(split_map, test)
         self._clean_directory()
-        print("=== Dataset split completed ===")
+        logger.info("Dataset split completed")

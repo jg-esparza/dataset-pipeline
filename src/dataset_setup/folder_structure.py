@@ -11,6 +11,10 @@ import warnings
 
 from src.utils.io import directory_exists, ensure_class_directories, file_is_mask, copy_file
 
+import logging
+
+logger = logging.getLogger(__name__)
+
 VALID_IMAGE_SUFFIXES = {".png", ".jpg", ".jpeg", ".tif", ".bmp"}
 
 def folder_already_structured(root: Path) -> bool:
@@ -59,7 +63,7 @@ def structure_folder(root: Path, classes: List[str]) -> Dict[str, Any]:
     :param classes: List of classes.
     :return: Dictionary with data ingestion summary.
     """
-    print(f"\n=== Structure dataset in {root} ===")
+    logger.info(f"Structure dataset in {root}")
     summary = {
         "classes_processed": [],
         "warnings": []
@@ -82,7 +86,7 @@ def structure_folder(root: Path, classes: List[str]) -> Dict[str, Any]:
     for cls in classes:
         summary["classes_processed"].append(cls)
         class_dir = root / cls
-        print(f"=== Moving files from class: {cls} ===")
+        logger.debug(f"Moving files from class {cls} to masks folder")
         for file in class_dir.iterdir():
             if file.suffix.lower() not in VALID_IMAGE_SUFFIXES:
                 continue  # skip non-images
@@ -100,7 +104,7 @@ def structure_folder(root: Path, classes: List[str]) -> Dict[str, Any]:
 
     # Integrity check
     if image_count != mask_count:
-        warnings.warn(
+        logger.warning(
             f"Integrity warning: number of images ({image_count}) "
             f"!= number of masks ({mask_count}). "
             )

@@ -1,5 +1,5 @@
 defaults:
-  - dataset: kvasir-seg # busi, kvasir-seg
+  - dataset: busi # busi, kvasir-seg
   - _self_
 
 

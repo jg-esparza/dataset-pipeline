@@ -21,6 +21,9 @@ from omegaconf import DictConfig
 
 from src.utils.json_handler import write_json, read_json
 
+import logging
+
+logger = logging.getLogger(__name__)
 
 class MetadataGenerator:
     """
@@ -53,9 +56,9 @@ class MetadataGenerator:
         """Helper to safely load a JSON log file from the logs/ directory."""
         path = self.logs_dir / filename
         if not path.exists():
-            print(f"=== Log not found: {path} ===")
+            logger.warning(f"Log not found: {path}")
             return None
-        print(f"=== Loaded log: {path} ===")
+        logger.info(f"Loaded log: {path}")
         return read_json(path)
 
     # ---------------------------------------------------------------------
@@ -110,7 +113,7 @@ class MetadataGenerator:
         :param folder: Path to e.g. dataset/train
         :returns: Dict with mean and std per channel.
         """
-        print(f"\n=== Computing normalization statistics {folder} ===")
+        logger.info(f" Computing normalization statistics {folder}")
         images_dir = folder / "images"
         if not images_dir.exists():
             return {}
@@ -150,7 +153,7 @@ class MetadataGenerator:
         :param train_norm_stats: Pixel normalization stats for train split.
         :returns: Dictionary ready to write to dataset_metadata.json.
         """
-        print("\n=== Building dataset metadata ===")
+        logger.info("Building dataset metadata")
         preprocessing_summary = self._extract_preprocessing_summary(pre_log)
         split_summary = self._extract_split_summary(split_log)
 
@@ -208,7 +211,7 @@ class MetadataGenerator:
         Loads logs, extracts metadata, computes basic dataset statistics,
         and writes dataset_metadata.json.
         """
-        print("\n=== Generating dataset metadata ===")
+        logger.info("Generating dataset metadata")
 
         # Load logs
         setup_log = self._load_log("dataset_setup_log.json")
@@ -229,7 +232,7 @@ class MetadataGenerator:
 
         # 4. Write output
         out_file = self.dataset_root / "metadata.json"
-        print(f"=== Writing metadata to {out_file} ===")
+        logger.info(f"Writing metadata to {out_file}")
         write_json(out_file, metadata)
 
-        print("=== Metadata generation complete ===\n")
+        logger.info("Metadata generation complete")

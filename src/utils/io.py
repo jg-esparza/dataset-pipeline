@@ -63,8 +63,6 @@ def decompress(compressed_file: Path, extract_dir: Path) -> None:
     else:
         raise ValueError(f"Unsupported archive format: {compressed_file}")
 
-    print(f"=== Extracted to: {extract_dir} ===")
-
 def remove_directories_not_needed(root: Path, directories_to_keep: List[str]) -> None:
     """
     Remove directories not needed.

@@ -7,24 +7,27 @@ from src.preprocess.runner import Preprocessing
 from src.split.runner import Split
 from src.metadata.generator import MetadataGenerator
 
+import logging
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s | %(levelname)-8s | %(name)s | %(message)s",
+)
+logger = logging.getLogger(__name__)
+
 @hydra.main(version_base="1.3", config_path="../../configs", config_name="config")
 def main(cfg: DictConfig) -> None:
-    print("=== Config (resolved) ===")
-    print(f"=== Working on {cfg.dataset.name} Dataset ===")
+    logger.info("Starting pipeline on dataset: %s", cfg.dataset.name)
     if bool(cfg.pipeline.dataset_setup):
-        print("\n=== Data Dataset SetUp ===")
         setup = DatasetSetUp(cfg)
         setup.run()
     if bool(cfg.pipeline.preprocess):
-        print("\n=== Data Processing === ")
         processing = Preprocessing(cfg)
         processing.run()
     if bool(cfg.pipeline.split):
-        print("\n=== Data Splitting ===")
         split_runner = Split(cfg)
         split_runner.run()
     if bool(cfg.pipeline.metadata):
-        print("\n=== Generating metadata ===")
         metadata = MetadataGenerator(cfg)
         metadata.run()
 

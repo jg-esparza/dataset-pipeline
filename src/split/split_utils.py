@@ -7,6 +7,9 @@ import numpy as np
 from typing import List, Dict
 from sklearn.model_selection import train_test_split
 
+import logging
+
+logger = logging.getLogger(__name__)
 
 def set_global_seed(seed: int) -> None:
     """
@@ -45,7 +48,7 @@ def validate_split_ratios(train: float, val: float, test:float) -> float:
     # Floating point correction
     if abs((train + val + test) - 1.0) > 1e-6:
         raise ValueError("Ratios do not sum to 1 after correction.")
-    print(f"=== Validated split ratios train:{train:.2f}, val:{val:.2f}, test:{test:.2f} ===")
+    logger.info(f"Validated split ratios train:{train:.2f}, val:{val:.2f}, test:{test:.2f}")
     return test
 
 def split_dataset(
